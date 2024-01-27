@@ -1,8 +1,6 @@
 val ktorVersion: String by project
 val kotlinVersion: String by project
 val logbackVersion: String by project
-val exposedVersion: String by project
-val hikariVersion: String by project
 val postgresDriverVersion: String by project
 val felGitlabUrls: String by project
 val felGitlabAccessTokenName: String? by extra
@@ -42,10 +40,6 @@ dependencies {
     implementation("io.ktor:ktor-server-content-negotiation")
     implementation("io.ktor:ktor-serialization-kotlinx-json")
     implementation("ch.qos.logback:logback-classic:$logbackVersion")
-    implementation("org.jetbrains.exposed:exposed-core:$exposedVersion")
-    implementation("org.jetbrains.exposed:exposed-dao:$exposedVersion")
-    implementation("org.jetbrains.exposed:exposed-jdbc:$exposedVersion")
-    implementation("com.zaxxer:HikariCP:$hikariVersion")
     implementation("org.postgresql:postgresql:$postgresDriverVersion")
     implementation("cz.fel.mam.ws2812.led.driver:ledDriver:$ledDriverVersion")
 
