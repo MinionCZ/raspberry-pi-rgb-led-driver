@@ -62,6 +62,7 @@ fun RepositoryHandler.registerGitlabFelRepositories() {
     }
 
     val (tokenName, token) = extractCorrectUsernames()
+    println(token)
     felGitlabUrls
         .split(",")
         .filterNot { it.isBlank() }
