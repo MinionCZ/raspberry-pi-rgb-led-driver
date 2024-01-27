@@ -7,6 +7,7 @@ stages:
 
 
 build:
+  stage: build
   script:
     - ./gradlew clean build buildFatJar -x test
   artifacts:
@@ -14,10 +15,12 @@ build:
       - ./build/libs/MamSemestral-all.jar
 
 test:
+  stage: test
   script:
     - ./gradlew clean test
 
 deploy:
+  stage: deploy
   script:
     - echo "Not prepared docker file yet"
 
