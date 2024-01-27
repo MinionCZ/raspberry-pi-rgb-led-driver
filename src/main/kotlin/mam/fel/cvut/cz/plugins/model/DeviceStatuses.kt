@@ -1,4 +1,4 @@
-package mam.fel.cvut.cz.plugins.model.device
+package mam.fel.cvut.cz.plugins.model
 
 import io.ktor.utils.io.core.use
 import java.io.File
@@ -8,7 +8,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.Json.Default.decodeFromString
-import mam.fel.cvut.cz.plugins.model.Color
 
 private const val SAVING_DIRECTORY = "./system_saves"
 
