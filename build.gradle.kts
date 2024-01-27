@@ -4,6 +4,11 @@ val logbackVersion: String by project
 val exposedVersion: String by project
 val hikariVersion: String by project
 val postgresDriverVersion: String by project
+val felGitlabUrls: String by project
+val felGitlabAccessTokenName: String? by extra
+val felGitlabAccessToken: String? by extra
+val ledDriverVersion: String by project
+
 
 plugins {
     kotlin("jvm") version "1.9.22"
@@ -24,6 +29,7 @@ application {
 
 repositories {
     mavenCentral()
+    registerGitlabFelRepositories()
 }
 
 kotlin {
@@ -41,7 +47,42 @@ dependencies {
     implementation("org.jetbrains.exposed:exposed-jdbc:$exposedVersion")
     implementation("com.zaxxer:HikariCP:$hikariVersion")
     implementation("org.postgresql:postgresql:$postgresDriverVersion")
+    implementation("cz.fel.mam.ws2812.led.driver:ledDriver:$ledDriverVersion")
 
-    testImplementation("io.ktor:ktor-server-tests-jvm")
+
+    testImplementation("io.ktor:ktor-server-tests-jvm:$ktorVersion")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit:$kotlinVersion")
 }
+
+
+fun RepositoryHandler.registerGitlabFelRepositories() {
+    fun getSystemEnv(name: String): String = System.getenv(name) ?: ""
+
+    fun extractCorrectUsernames(): Pair<String, String> {
+        if (felGitlabAccessTokenName != null && felGitlabAccessToken != null) {
+            println("Running in local development mode")
+            return Pair(felGitlabAccessTokenName!!, felGitlabAccessToken!!)
+        }
+        println("Running in pipeline")
+        return Pair("Job-Token", getSystemEnv("CI_JOB_TOKEN"))
+    }
+
+    val (tokenName, token) = extractCorrectUsernames()
+    felGitlabUrls
+        .split(",")
+        .filterNot { it.isBlank() }
+        .forEach { gitlabUrl ->
+            maven {
+                name = "FelGitlabRepository"
+                url = uri(gitlabUrl)
+                authentication {
+                    create("header", HttpHeaderAuthentication::class)
+                }
+                credentials(HttpHeaderCredentials::class) {
+                    name = tokenName
+                    value = token
+                }
+            }
+        }
+}
+
