@@ -1,0 +1,23 @@
+image: openjdk:8
+
+stages:
+  - build
+  - test
+  - deploy
+
+
+build:
+  script:
+    - ./gradlew clean build buildFatJar -x test
+  artifacts:
+    paths:
+      - ./build/libs/MamSemestral-all.jar
+
+test:
+  script:
+    - ./gradlew clean test
+
+deploy:
+  script:
+    - echo "Not prepared docker file yet"
+
