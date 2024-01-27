@@ -60,7 +60,7 @@ private fun createSavingDirectoryIfItDoesNotExists() {
 
 
 @Serializable
-class SingleColorStatus private constructor(var color: Color = Color("", 0, 0, 0)) : Savable {
+class SingleColorStatus private constructor(var color: Color = Color(0, 0, 0)) : Savable {
     override fun save() = saveToFile(saveFileName)
 
     companion object : Readable {
