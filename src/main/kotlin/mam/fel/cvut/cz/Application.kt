@@ -5,7 +5,6 @@ import io.ktor.server.engine.*
 import io.ktor.server.netty.*
 import mam.fel.cvut.cz.plugins.*
 import mam.fel.cvut.cz.plugins.configuration.configureSerialization
-import mam.fel.cvut.cz.plugins.database.configDatabase
 
 fun main(args: Array<String>) {
     embeddedServer(
@@ -16,5 +15,4 @@ fun main(args: Array<String>) {
 fun Application.module() {
     configureRouting()
     configureSerialization()
-    configDatabase(environment.config)
 }
