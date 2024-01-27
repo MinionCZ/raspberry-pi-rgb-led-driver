@@ -9,7 +9,7 @@ stages:
 build:
   stage: build
   script:
-    - ./gradlew clean build buildFatJar -x test
+    - ./gradlew clean build buildFatJar -x test --stacktrace
   artifacts:
     paths:
       - ./build/libs/MamSemestral-all.jar
