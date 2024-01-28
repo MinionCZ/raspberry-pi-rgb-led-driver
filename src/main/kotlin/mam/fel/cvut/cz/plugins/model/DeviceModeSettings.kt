@@ -1,0 +1,83 @@
+package mam.fel.cvut.cz.plugins.model
+
+import kotlinx.serialization.Serializable
+
+
+@Serializable
+class SingleColorSettings private constructor(var color: Color = Color("", 0, 0, 0)) : Savable {
+    override fun save() = saveToFile(saveFileName)
+
+    companion object : Readable {
+        override val saveFileName: String = "single_color_status.json"
+        override fun loadFromFile(): SingleColorSettings = loadFromFileOrSaveDefault(saveFileName, SingleColorSettings())
+    }
+}
+
+@Serializable
+class RainbowSettings private constructor(var stepDelay: Int = 30) : Savable {
+    override fun save() = saveToFile(saveFileName)
+
+    companion object : Readable {
+        override val saveFileName: String = "rainbow_status.json"
+        override fun loadFromFile(): RainbowSettings = loadFromFileOrSaveDefault(fileName = saveFileName, RainbowSettings())
+    }
+
+}
+
+@Serializable
+class RandomColorsTransitionSettings private constructor(var colorTransitionTime: Int = 3000) : Savable {
+    override fun save() = saveToFile(saveFileName)
+
+    companion object : Readable {
+        override val saveFileName: String = "random_colors_transition_status.json"
+        override fun loadFromFile(): RandomColorsTransitionSettings =
+            loadFromFileOrSaveDefault(saveFileName, RandomColorsTransitionSettings())
+    }
+
+}
+
+@Serializable
+class RandomColorsPulsingSettings private constructor(var colorPulseTime: Int = 3000) : Savable {
+    override fun save() = saveToFile(saveFileName)
+
+    companion object : Readable {
+        override val saveFileName: String = "random_colors_pulsing_status.json"
+        override fun loadFromFile(): RandomColorsPulsingSettings =
+            loadFromFileOrSaveDefault(saveFileName, RandomColorsPulsingSettings())
+    }
+}
+
+@Serializable
+class SelectedColorsTransitionSettings private constructor(
+    var colorTransitionTime: Int = 3000,
+    var colors: List<Color> = emptyList()
+) : Savable {
+    override fun save() = saveToFile(saveFileName)
+
+    companion object : Readable {
+        override val saveFileName: String = "selected_colors_transition_status.json"
+        override fun loadFromFile(): SelectedColorsTransitionSettings =
+            loadFromFileOrSaveDefault(saveFileName, SelectedColorsTransitionSettings())
+    }
+
+}
+
+@Serializable
+class SelectedColorsPulsingSettings private constructor(
+    var colorPulseTime: Int = 3000,
+    var colors: List<Color> = emptyList()
+) : Savable {
+    override fun save() = saveToFile(saveFileName)
+
+    companion object : Readable {
+        override val saveFileName: String = "selected_colors_pulsing_status.json"
+        override fun loadFromFile(): SelectedColorsPulsingSettings =
+            loadFromFileOrSaveDefault(saveFileName, SelectedColorsPulsingSettings())
+    }
+}
+
+
+
+
+
+
