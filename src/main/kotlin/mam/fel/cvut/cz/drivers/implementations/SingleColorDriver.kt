@@ -7,11 +7,10 @@ import mam.fel.cvut.cz.plugins.model.SingleColorSettings
 internal class SingleColorDriver : LedStripDriver() {
 
     private val settings = SingleColorSettings.loadFromFile()
+    override val refreshPeriod: Long
+        get() = REFRESH_PERIOD_MS
 
-    override fun createPayloadForDriver(): DriverPayload {
-        if (!lastRefreshPeriod.isTimeToRefresh(REFRESH_PERIOD_MS)) {
-            return DriverPayload.EMPTY
-        }
+    override fun generatePayload(): DriverPayload {
         val colorToShow = settings.color.toRgbColor()
         return DriverPayload.fillWithColor(colorToShow, programSettings.numberOfLeds)
     }

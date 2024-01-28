@@ -11,11 +11,21 @@ import mam.fel.cvut.cz.plugins.model.ProgramSettings
 
 internal abstract class LedStripDriver {
 
-    protected var lastRefreshPeriod: Instant = Instant.MIN
+    private var lastRefreshPeriod: Instant = Instant.MIN
     protected val programSettings: ProgramSettings = ProgramSettings.loadFromFile()
+    protected abstract val refreshPeriod: Long
 
-    abstract fun createPayloadForDriver(): DriverPayload
-    fun Instant.isTimeToRefresh(refreshPeriod: Long): Boolean {
+    protected abstract fun generatePayload(): DriverPayload
+
+    fun createPayloadForDriver(): DriverPayload {
+        if (!lastRefreshPeriod.isTimeToRefresh(refreshPeriod)) {
+            return DriverPayload.EMPTY
+        }
+        lastRefreshPeriod = Instant.now()
+        return generatePayload()
+    }
+
+    private fun Instant.isTimeToRefresh(refreshPeriod: Long): Boolean {
         val currentInstant = Instant.now()
         val lastRefreshWithPeriod = this.plus(refreshPeriod, ChronoUnit.MILLIS)
         return currentInstant >= lastRefreshWithPeriod

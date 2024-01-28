@@ -15,7 +15,7 @@ class SingleColorSettings private constructor(var color: Color = Color(0, 0, 0))
 }
 
 @Serializable
-class RainbowSettings private constructor(var stepDelay: Int = 30) : Savable {
+class RainbowSettings private constructor(var stepDelay: Long = 30) : Savable {
     override fun save() = saveToFile(saveFileName)
 
     companion object : Readable {
