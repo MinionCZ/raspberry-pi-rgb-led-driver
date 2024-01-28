@@ -9,14 +9,7 @@ import kotlinx.serialization.json.Json
 
 private const val SAVING_DIRECTORY = "./system_saves"
 
-enum class DeviceMode {
-    SINGLE_COLOR,
-    RAINBOW,
-    PULSING_RANDOM_COLORS,
-    PULSING_SELECTED_COLORS,
-    RANDOM_COLOR_TRANSITION,
-    SELECTED_COLORS_TRANSITION,
-}
+
 
 fun interface Savable {
     fun save()
