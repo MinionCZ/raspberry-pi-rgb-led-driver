@@ -25,25 +25,25 @@ class RainbowSettings private constructor(var stepDelay: Int = 30) : Savable {
 }
 
 @Serializable
-class RandomColorsTransitionSettings private constructor(var colorTransitionTime: Int = 3000) : Savable {
+class HsvColorsTransitionSettings private constructor(var colorTransitionTime: Int = 3000) : Savable {
     override fun save() = saveToFile(saveFileName)
 
     companion object : Readable {
         override val saveFileName: String = "random_colors_transition_status.json"
-        override fun loadFromFile(): RandomColorsTransitionSettings =
-            loadFromFileOrSaveDefault(saveFileName, RandomColorsTransitionSettings())
+        override fun loadFromFile(): HsvColorsTransitionSettings =
+            loadFromFileOrSaveDefault(saveFileName, HsvColorsTransitionSettings())
     }
 
 }
 
 @Serializable
-class RandomColorsPulsingSettings private constructor(var colorPulseTime: Int = 3000) : Savable {
+class HsvColorsPulsingSettings private constructor(var colorPulseTime: Int = 3000) : Savable {
     override fun save() = saveToFile(saveFileName)
 
     companion object : Readable {
         override val saveFileName: String = "random_colors_pulsing_status.json"
-        override fun loadFromFile(): RandomColorsPulsingSettings =
-            loadFromFileOrSaveDefault(saveFileName, RandomColorsPulsingSettings())
+        override fun loadFromFile(): HsvColorsPulsingSettings =
+            loadFromFileOrSaveDefault(saveFileName, HsvColorsPulsingSettings())
     }
 }
 

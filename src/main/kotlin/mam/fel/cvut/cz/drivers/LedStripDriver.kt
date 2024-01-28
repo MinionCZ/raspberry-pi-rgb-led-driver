@@ -28,9 +28,9 @@ internal fun buildDriverForMode(deviceMode: DeviceMode): LedStripDriver {
     return when (deviceMode) {
         DeviceMode.SINGLE_COLOR -> SingleColorDriver()
         DeviceMode.RAINBOW -> TODO()
-        DeviceMode.PULSING_RANDOM_COLORS -> TODO()
+        DeviceMode.PULSING_HSV_COLORS -> TODO()
         DeviceMode.PULSING_SELECTED_COLORS -> TODO()
-        DeviceMode.RANDOM_COLOR_TRANSITION -> TODO()
+        DeviceMode.HSV_COLOR_TRANSITION -> TODO()
         DeviceMode.SELECTED_COLORS_TRANSITION -> TODO()
         DeviceMode.OFF -> OffModeDriver()
     }
