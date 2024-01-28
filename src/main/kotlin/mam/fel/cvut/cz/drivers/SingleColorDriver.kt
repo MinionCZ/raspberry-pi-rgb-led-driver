@@ -1,11 +1,11 @@
 package mam.fel.cvut.cz.drivers
 
 import java.time.Instant
-import mam.fel.cvut.cz.plugins.model.SingleColorStatus
+import mam.fel.cvut.cz.plugins.model.SingleColorSettings
 
 class SingleColorDriver : LedStripDriver {
 
-    private val settings = SingleColorStatus.loadFromFile()
+    private val settings = SingleColorSettings.loadFromFile()
     private var lastRefreshPeriod: Instant = Instant.MIN
 
     override fun execute() {

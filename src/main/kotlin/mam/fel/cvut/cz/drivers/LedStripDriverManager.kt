@@ -1,12 +1,35 @@
 package mam.fel.cvut.cz.drivers
 
 import cz.fel.mam.ws2812.led.driver.Ws2812DriversManager
+import cz.fel.mam.ws2812.led.driver.Ws2812Driver
+import io.ktor.server.application.ApplicationEnvironment
 import java.util.concurrent.Executors
+import mam.fel.cvut.cz.plugins.model.ProgramSettings
 
 
-object LedStripDriverManager {
+class LedStripDriverManager private constructor(
+    private var programSettings: ProgramSettings,
+    private val ws2812Driver: Ws2812Driver,
+) {
     private val executor = Executors.newSingleThreadExecutor()
-//    private val spiDriver = Ws2812DriversManager.createDriverInstance()
+
+
+    companion object {
+        private var INSTANCE: LedStripDriverManager? = null
+        val instance: LedStripDriverManager
+            get() = INSTANCE ?: throw IllegalStateException("Accessing instance before initialization")
+        fun init(environment: ApplicationEnvironment) {
+            require(INSTANCE == null) {
+                "Instance is already initialized"
+            }
+            val spiDeviceName = environment.config.property("device.spiDriver.device").getString()
+            val settings = ProgramSettings.loadFromFile()
+            INSTANCE = LedStripDriverManager(
+                settings,
+                Ws2812DriversManager.createDriverInstance(spiDeviceName, settings.numberOfLeds)
+            )
+        }
+    }
 
 
 }

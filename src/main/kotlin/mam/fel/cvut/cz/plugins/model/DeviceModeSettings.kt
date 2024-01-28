@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 
 @Serializable
-class SingleColorSettings private constructor(var color: Color = Color("", 0, 0, 0)) : Savable {
+class SingleColorSettings private constructor(var color: Color = Color( 0, 0, 0)) : Savable {
     override fun save() = saveToFile(saveFileName)
 
     companion object : Readable {
