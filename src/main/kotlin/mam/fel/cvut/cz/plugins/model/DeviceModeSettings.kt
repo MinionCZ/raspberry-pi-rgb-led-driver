@@ -60,51 +60,51 @@ private fun createSavingDirectoryIfItDoesNotExists() {
 
 
 @Serializable
-class SingleColorStatus private constructor(var color: Color = Color("", 0, 0, 0)) : Savable {
+class SingleColorSettings private constructor(var color: Color = Color("", 0, 0, 0)) : Savable {
     override fun save() = saveToFile(saveFileName)
 
     companion object : Readable {
         override val saveFileName: String = "single_color_status.json"
-        override fun loadFromFile(): SingleColorStatus = loadFromFileOrSaveDefault(saveFileName, SingleColorStatus())
+        override fun loadFromFile(): SingleColorSettings = loadFromFileOrSaveDefault(saveFileName, SingleColorSettings())
     }
 }
 
 @Serializable
-class RainbowStatus private constructor(var stepDelay: Int = 30) : Savable {
+class RainbowSettings private constructor(var stepDelay: Int = 30) : Savable {
     override fun save() = saveToFile(saveFileName)
 
     companion object : Readable {
         override val saveFileName: String = "rainbow_status.json"
-        override fun loadFromFile(): RainbowStatus = loadFromFileOrSaveDefault(fileName = saveFileName, RainbowStatus())
+        override fun loadFromFile(): RainbowSettings = loadFromFileOrSaveDefault(fileName = saveFileName, RainbowSettings())
     }
 
 }
 
 @Serializable
-class RandomColorsTransitionStatus private constructor(var colorTransitionTime: Int = 3000) : Savable {
+class RandomColorsTransitionSettings private constructor(var colorTransitionTime: Int = 3000) : Savable {
     override fun save() = saveToFile(saveFileName)
 
     companion object : Readable {
         override val saveFileName: String = "random_colors_transition_status.json"
-        override fun loadFromFile(): RandomColorsTransitionStatus =
-            loadFromFileOrSaveDefault(saveFileName, RandomColorsTransitionStatus())
+        override fun loadFromFile(): RandomColorsTransitionSettings =
+            loadFromFileOrSaveDefault(saveFileName, RandomColorsTransitionSettings())
     }
 
 }
 
 @Serializable
-class RandomColorsPulsingStatus private constructor(var colorPulseTime: Int = 3000) : Savable {
+class RandomColorsPulsingSettings private constructor(var colorPulseTime: Int = 3000) : Savable {
     override fun save() = saveToFile(saveFileName)
 
     companion object : Readable {
         override val saveFileName: String = "random_colors_pulsing_status.json"
-        override fun loadFromFile(): RandomColorsPulsingStatus =
-            loadFromFileOrSaveDefault(saveFileName, RandomColorsPulsingStatus())
+        override fun loadFromFile(): RandomColorsPulsingSettings =
+            loadFromFileOrSaveDefault(saveFileName, RandomColorsPulsingSettings())
     }
 }
 
 @Serializable
-class SelectedColorsTransitionStatus private constructor(
+class SelectedColorsTransitionSettings private constructor(
     var colorTransitionTime: Int = 3000,
     var colors: List<Color> = emptyList()
 ) : Savable {
@@ -112,14 +112,14 @@ class SelectedColorsTransitionStatus private constructor(
 
     companion object : Readable {
         override val saveFileName: String = "selected_colors_transition_status.json"
-        override fun loadFromFile(): SelectedColorsTransitionStatus =
-            loadFromFileOrSaveDefault(saveFileName, SelectedColorsTransitionStatus())
+        override fun loadFromFile(): SelectedColorsTransitionSettings =
+            loadFromFileOrSaveDefault(saveFileName, SelectedColorsTransitionSettings())
     }
 
 }
 
 @Serializable
-class SelectedColorsPulsingStatus private constructor(
+class SelectedColorsPulsingSettings private constructor(
     var colorPulseTime: Int = 3000,
     var colors: List<Color> = emptyList()
 ) : Savable {
@@ -127,8 +127,8 @@ class SelectedColorsPulsingStatus private constructor(
 
     companion object : Readable {
         override val saveFileName: String = "selected_colors_pulsing_status.json"
-        override fun loadFromFile(): SelectedColorsPulsingStatus =
-            loadFromFileOrSaveDefault(saveFileName, SelectedColorsPulsingStatus())
+        override fun loadFromFile(): SelectedColorsPulsingSettings =
+            loadFromFileOrSaveDefault(saveFileName, SelectedColorsPulsingSettings())
     }
 }
 
