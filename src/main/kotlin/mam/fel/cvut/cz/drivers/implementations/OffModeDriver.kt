@@ -1,15 +1,15 @@
 package mam.fel.cvut.cz.drivers.implementations
 
-import cz.fel.mam.ws2812.led.driver.Ws2812Driver
 import cz.fel.mam.ws2812.led.driver.data.RgbColor
+import mam.fel.cvut.cz.drivers.DriverPayload
 import mam.fel.cvut.cz.drivers.LedStripDriver
 
-class OffModeDriver : LedStripDriver() {
-    override fun execute(ws2812Driver: Ws2812Driver) {
+internal class OffModeDriver : LedStripDriver() {
+    override fun createPayloadForDriver(): DriverPayload {
         if (!lastRefreshPeriod.isTimeToRefresh(REFRESH_PERIOD_MS)) {
-            return
+            return DriverPayload.EMPTY
         }
-        ws2812Driver.fillStripWithColor(RgbColor(0, 0, 0))
+        return DriverPayload.fillWithColor(RgbColor(0, 0, 0), programSettings.numberOfLeds)
     }
 
 

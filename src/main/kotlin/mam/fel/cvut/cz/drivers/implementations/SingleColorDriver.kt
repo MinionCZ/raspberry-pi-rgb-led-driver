@@ -1,19 +1,19 @@
 package mam.fel.cvut.cz.drivers.implementations
 
-import cz.fel.mam.ws2812.led.driver.Ws2812Driver
+import mam.fel.cvut.cz.drivers.DriverPayload
 import mam.fel.cvut.cz.drivers.LedStripDriver
 import mam.fel.cvut.cz.plugins.model.SingleColorSettings
 
-class SingleColorDriver : LedStripDriver() {
+internal class SingleColorDriver : LedStripDriver() {
 
     private val settings = SingleColorSettings.loadFromFile()
 
-    override fun execute(ws2812Driver: Ws2812Driver) {
+    override fun createPayloadForDriver(): DriverPayload {
         if (!lastRefreshPeriod.isTimeToRefresh(REFRESH_PERIOD_MS)) {
-            return
+            return DriverPayload.EMPTY
         }
         val colorToShow = settings.color.toRgbColor()
-        ws2812Driver.fillStripWithColor(colorToShow)
+        return DriverPayload.fillWithColor(colorToShow, programSettings.numberOfLeds)
     }
 
 
