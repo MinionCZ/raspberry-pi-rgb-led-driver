@@ -5,6 +5,7 @@ import java.time.Instant
 import java.time.temporal.ChronoUnit
 import mam.fel.cvut.cz.drivers.implementations.HsvColorPulsingDriver
 import mam.fel.cvut.cz.drivers.implementations.OffModeDriver
+import mam.fel.cvut.cz.drivers.implementations.RainbowDriver
 import mam.fel.cvut.cz.drivers.implementations.SingleColorDriver
 import mam.fel.cvut.cz.plugins.model.DeviceMode
 import mam.fel.cvut.cz.plugins.model.ProgramSettings
@@ -45,7 +46,7 @@ internal data class DriverPayload(val sendPayloadToStrip: Boolean, val payload: 
 internal fun buildDriverForMode(deviceMode: DeviceMode): LedStripDriver {
     return when (deviceMode) {
         DeviceMode.SINGLE_COLOR -> SingleColorDriver()
-        DeviceMode.RAINBOW -> TODO()
+        DeviceMode.RAINBOW -> RainbowDriver()
         DeviceMode.PULSING_HSV_COLORS -> HsvColorPulsingDriver()
         DeviceMode.PULSING_SELECTED_COLORS -> TODO()
         DeviceMode.HSV_COLOR_TRANSITION -> TODO()
