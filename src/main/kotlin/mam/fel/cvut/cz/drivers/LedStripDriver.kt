@@ -4,7 +4,8 @@ import cz.fel.mam.ws2812.led.driver.Ws2812Driver
 import cz.fel.mam.ws2812.led.driver.data.RgbColor
 import java.time.Instant
 import java.time.temporal.ChronoUnit
-import mam.fel.cvut.cz.plugins.model.Color
+import mam.fel.cvut.cz.drivers.implementations.OffModeDriver
+import mam.fel.cvut.cz.drivers.implementations.SingleColorDriver
 import mam.fel.cvut.cz.plugins.model.DeviceMode
 
 abstract class LedStripDriver {

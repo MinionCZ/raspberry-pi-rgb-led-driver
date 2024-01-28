@@ -1,6 +1,7 @@
-package mam.fel.cvut.cz.drivers
+package mam.fel.cvut.cz.drivers.implementations
 
 import cz.fel.mam.ws2812.led.driver.Ws2812Driver
+import mam.fel.cvut.cz.drivers.LedStripDriver
 import mam.fel.cvut.cz.plugins.model.SingleColorSettings
 
 class SingleColorDriver : LedStripDriver() {
