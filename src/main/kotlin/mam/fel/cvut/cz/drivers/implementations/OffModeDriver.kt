@@ -9,7 +9,7 @@ class OffModeDriver : LedStripDriver() {
         if (!lastRefreshPeriod.isTimeToRefresh(REFRESH_PERIOD_MS)) {
             return
         }
-        ws2812Driver.updateStripColors(RgbColor(0, 0, 0).fillListWithColor(ws2812Driver.numberOfLeds))
+        ws2812Driver.fillStripWithColor(RgbColor(0, 0, 0))
     }
 
 

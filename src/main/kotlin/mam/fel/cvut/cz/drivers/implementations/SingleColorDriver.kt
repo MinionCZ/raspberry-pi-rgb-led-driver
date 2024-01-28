@@ -13,7 +13,7 @@ class SingleColorDriver : LedStripDriver() {
             return
         }
         val colorToShow = settings.color.toRgbColor()
-        ws2812Driver.updateStripColors(colorToShow.fillListWithColor(ws2812Driver.numberOfLeds))
+        ws2812Driver.fillStripWithColor(colorToShow)
     }
 
 

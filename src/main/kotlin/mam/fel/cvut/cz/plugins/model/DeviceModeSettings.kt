@@ -4,12 +4,13 @@ import kotlinx.serialization.Serializable
 
 
 @Serializable
-class SingleColorSettings private constructor(var color: Color = Color( 0, 0, 0)) : Savable {
+class SingleColorSettings private constructor(var color: Color = Color(0, 0, 0)) : Savable {
     override fun save() = saveToFile(saveFileName)
 
     companion object : Readable {
         override val saveFileName: String = "single_color_status.json"
-        override fun loadFromFile(): SingleColorSettings = loadFromFileOrSaveDefault(saveFileName, SingleColorSettings())
+        override fun loadFromFile(): SingleColorSettings =
+            loadFromFileOrSaveDefault(saveFileName, SingleColorSettings())
     }
 }
 
@@ -19,13 +20,15 @@ class RainbowSettings private constructor(var stepDelay: Int = 30) : Savable {
 
     companion object : Readable {
         override val saveFileName: String = "rainbow_status.json"
-        override fun loadFromFile(): RainbowSettings = loadFromFileOrSaveDefault(fileName = saveFileName, RainbowSettings())
+        override fun loadFromFile(): RainbowSettings =
+            loadFromFileOrSaveDefault(fileName = saveFileName, RainbowSettings())
     }
 
 }
 
 @Serializable
-class HsvColorsTransitionSettings private constructor(var colorTransitionTime: Int = 3000) : Savable {
+class HsvColorsTransitionSettings private constructor(var colorTransitionTime: Int = 3000, var hsvStep: Double = 20.0) :
+    Savable {
     override fun save() = saveToFile(saveFileName)
 
     companion object : Readable {

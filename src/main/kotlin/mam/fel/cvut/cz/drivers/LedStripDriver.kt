@@ -6,6 +6,7 @@ import java.time.Instant
 import java.time.temporal.ChronoUnit
 import mam.fel.cvut.cz.drivers.implementations.OffModeDriver
 import mam.fel.cvut.cz.drivers.implementations.SingleColorDriver
+import mam.fel.cvut.cz.plugins.model.Color
 import mam.fel.cvut.cz.plugins.model.DeviceMode
 
 abstract class LedStripDriver {
@@ -18,9 +19,6 @@ abstract class LedStripDriver {
         val lastRefreshWithPeriod = this.plus(refreshPeriod, ChronoUnit.MILLIS)
         return currentInstant >= lastRefreshWithPeriod
     }
-
-    fun RgbColor.fillListWithColor(length: Int): List<RgbColor> = List(length) { this }
-
 }
 
 
