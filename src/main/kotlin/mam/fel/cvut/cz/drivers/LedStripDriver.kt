@@ -3,6 +3,7 @@ package mam.fel.cvut.cz.drivers
 import cz.fel.mam.ws2812.led.driver.data.Color
 import java.time.Instant
 import java.time.temporal.ChronoUnit
+import mam.fel.cvut.cz.drivers.implementations.HsvColorPulsingDriver
 import mam.fel.cvut.cz.drivers.implementations.OffModeDriver
 import mam.fel.cvut.cz.drivers.implementations.SingleColorDriver
 import mam.fel.cvut.cz.plugins.model.DeviceMode
@@ -35,7 +36,7 @@ internal fun buildDriverForMode(deviceMode: DeviceMode): LedStripDriver {
     return when (deviceMode) {
         DeviceMode.SINGLE_COLOR -> SingleColorDriver()
         DeviceMode.RAINBOW -> TODO()
-        DeviceMode.PULSING_HSV_COLORS -> TODO()
+        DeviceMode.PULSING_HSV_COLORS -> HsvColorPulsingDriver()
         DeviceMode.PULSING_SELECTED_COLORS -> TODO()
         DeviceMode.HSV_COLOR_TRANSITION -> TODO()
         DeviceMode.SELECTED_COLORS_TRANSITION -> TODO()

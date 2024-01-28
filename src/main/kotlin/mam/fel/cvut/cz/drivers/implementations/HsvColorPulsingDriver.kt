@@ -3,16 +3,16 @@ package mam.fel.cvut.cz.drivers.implementations
 import cz.fel.mam.ws2812.led.driver.data.HsvColor
 import mam.fel.cvut.cz.drivers.DriverPayload
 import mam.fel.cvut.cz.drivers.LedStripDriver
-import mam.fel.cvut.cz.plugins.model.HsvColorsTransitionSettings
+import mam.fel.cvut.cz.plugins.model.HsvColorsPulsingSettings
 
-internal class HsvColorTransitionDriver : LedStripDriver() {
+internal class HsvColorPulsingDriver : LedStripDriver() {
 
-    private val settings: HsvColorsTransitionSettings = HsvColorsTransitionSettings.loadFromFile()
+    private val settings: HsvColorsPulsingSettings = HsvColorsPulsingSettings.loadFromFile()
     private var step: Int = 0
     private var rising: Boolean = true
     private var currentColor: HsvColor = HsvColor(0.0, 1.0, 0.0)
     override fun createPayloadForDriver(): DriverPayload {
-        val stepPeriod = settings.colorTransitionTime.calculateStepPeriod()
+        val stepPeriod = settings.colorPulseTime.calculateStepPeriod()
         if (!this.lastRefreshPeriod.isTimeToRefresh(stepPeriod)) {
             return DriverPayload.EMPTY
         }
