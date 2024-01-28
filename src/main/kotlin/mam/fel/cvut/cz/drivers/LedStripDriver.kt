@@ -1,13 +1,28 @@
 package mam.fel.cvut.cz.drivers
 
+import cz.fel.mam.ws2812.led.driver.Ws2812Driver
 import java.time.Instant
 import java.time.temporal.ChronoUnit
+import mam.fel.cvut.cz.plugins.model.DeviceMode
 
 fun interface LedStripDriver {
-    fun execute()
+    fun execute(ws2812Driver: Ws2812Driver)
     fun Instant.isTimeToRefresh(refreshPeriod: Long): Boolean {
         val currentInstant = Instant.now()
         val lastRefreshWithPeriod = this.plus(refreshPeriod, ChronoUnit.MILLIS)
         return currentInstant >= lastRefreshWithPeriod
+    }
+}
+
+
+internal fun buildDriverForMode(deviceMode: DeviceMode): LedStripDriver {
+    return when(deviceMode){
+        DeviceMode.SINGLE_COLOR -> SingleColorDriver()
+        DeviceMode.RAINBOW -> TODO()
+        DeviceMode.PULSING_RANDOM_COLORS -> TODO()
+        DeviceMode.PULSING_SELECTED_COLORS -> TODO()
+        DeviceMode.RANDOM_COLOR_TRANSITION -> TODO()
+        DeviceMode.SELECTED_COLORS_TRANSITION -> TODO()
+        DeviceMode.OFF -> TODO()
     }
 }

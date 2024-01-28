@@ -12,12 +12,46 @@ class LedStripDriverManager private constructor(
     private val ws2812Driver: Ws2812Driver,
 ) {
     private val executor = Executors.newSingleThreadExecutor()
+    private val lock = Any()
+    private var ledStripDriver: LedStripDriver
+
+    init {
+        synchronized(lock) {
+            ledStripDriver = buildDriverForMode(programSettings.activeMode)
+        }
+        executor.submit {
+            while (true) {
+                synchronized(lock) {
+                    ledStripDriver.execute(ws2812Driver)
+                }
+                Thread.sleep(1)
+            }
+        }
+    }
+
+
+    fun updateSettings(programSettings: ProgramSettings) {
+        fun updateWs2812Driver() {
+            if (ws2812Driver.numberOfLeds != programSettings.numberOfLeds) {
+                synchronized(lock) {
+                    ws2812Driver.numberOfLeds = programSettings.numberOfLeds
+                }
+            }
+        }
+        programSettings.save()
+        this.programSettings = programSettings
+        updateWs2812Driver()
+        synchronized(lock) {
+            ledStripDriver = buildDriverForMode(this.programSettings.activeMode)
+        }
+    }
 
 
     companion object {
         private var INSTANCE: LedStripDriverManager? = null
         val instance: LedStripDriverManager
             get() = INSTANCE ?: throw IllegalStateException("Accessing instance before initialization")
+
         fun init(environment: ApplicationEnvironment) {
             require(INSTANCE == null) {
                 "Instance is already initialized"
@@ -30,6 +64,4 @@ class LedStripDriverManager private constructor(
             )
         }
     }
-
-
 }
