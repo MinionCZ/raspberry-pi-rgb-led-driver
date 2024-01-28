@@ -32,6 +32,7 @@ class HsvColorTransitionDriver : LedStripDriver() {
             rising = false
             return false
         }
+        step++
         currentColor = currentColor.createColorWithUpdatedValuesBy(0.0, 0.0, STEP_VALUE_UPDATE)
         ws2812Driver.fillStripWithColor(currentColor)
         return true
