@@ -27,7 +27,6 @@ class RainbowSettings private constructor(
         override fun loadFromFile(): RainbowSettings =
             loadFromFileOrSaveDefault(fileName = saveFileName, RainbowSettings())
     }
-
 }
 
 @Serializable

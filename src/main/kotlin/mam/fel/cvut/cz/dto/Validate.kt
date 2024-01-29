@@ -5,11 +5,27 @@ import mam.fel.cvut.cz.exceptions.BadRequestException
 
 fun interface Validate {
     fun validate(): ValidationResult
+
     fun Int.validateAcceptableRange(paramName: String, range: IntRange) {
         if (this !in range) {
             throw BadRequestException(
-                "Color parameter with name $paramName must be inside range $range but was $this"
+                "Parameter with name $paramName must be inside range $range but was $this"
             )
         }
     }
+
+    fun Double.validateAcceptableRange(paramName: String, range: ClosedRange<Double>) {
+        if (this !in range) {
+            throw BadRequestException(
+                "Parameter with name $paramName must be inside range $range but was $this"
+            )
+        }
+    }
+
+    fun Long.mustBePositive(paramName: String) {
+        if (this <= 0) {
+            throw BadRequestException("Parameter with name $paramName must be positive, but was $this")
+        }
+    }
+
 }
