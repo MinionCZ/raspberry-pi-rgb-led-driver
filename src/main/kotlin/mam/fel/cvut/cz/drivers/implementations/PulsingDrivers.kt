@@ -5,13 +5,14 @@ import mam.fel.cvut.cz.drivers.DriverPayload
 import mam.fel.cvut.cz.drivers.LedStripDriver
 import mam.fel.cvut.cz.plugins.model.HsvColorsPulsingSettings
 
-internal class HsvColorPulsingDriver : LedStripDriver() {
+internal abstract class PulsingDriver : LedStripDriver() {
 
-    private val settings: HsvColorsPulsingSettings = HsvColorsPulsingSettings.loadFromFile()
     private var step: Int = 0
     private var rising: Boolean = true
-    private var currentColor: HsvColor = HsvColor(0.0, 1.0, 0.0)
-    override val refreshPeriod: Long = settings.colorPulseTime.div(NUMBER_OF_STEPS)
+    protected abstract var currentColor: HsvColor
+
+    protected abstract fun updateCurrentColor()
+
 
     override fun generatePayload() = handleRising() ?: handleFalling()
 
@@ -31,8 +32,7 @@ internal class HsvColorPulsingDriver : LedStripDriver() {
     private fun handleFalling(): DriverPayload {
         if (step == 0) {
             rising = true
-            currentColor = currentColor
-                .createColorWithUpdatedValuesBy(h = settings.hsvStep, s = 0.0, v = 0.0, allowHueModulation = true)
+            updateCurrentColor()
             return DriverPayload.fillWithColor(currentColor, programSettings.numberOfLeds)
         }
         currentColor = currentColor.createColorWithUpdatedValuesBy(0.0, 0.0, STEP_VALUE_UPDATE * -1)
@@ -42,9 +42,24 @@ internal class HsvColorPulsingDriver : LedStripDriver() {
 
 
     companion object {
-        private const val NUMBER_OF_STEPS = 200
+        internal const val NUMBER_OF_STEPS = 200
         private const val MAX_STEP = 100
         private const val STEP_VALUE_UPDATE = 0.01
+    }
+
+}
+
+internal class HsvPulsingDriver : PulsingDriver() {
+    private val settings: HsvColorsPulsingSettings = HsvColorsPulsingSettings.loadFromFile()
+    override val refreshPeriod: Long = settings.colorPulseTime.div(NUMBER_OF_STEPS)
+    override var currentColor: HsvColor = HsvColor(h = 0.0, s = settings.saturation, v = settings.value)
+    override fun updateCurrentColor() {
+        currentColor = currentColor.createColorWithUpdatedValuesBy(
+            h = settings.hsvStep,
+            s = 0.0,
+            v = 0.0,
+            allowHueModulation = true
+        )
     }
 
 }

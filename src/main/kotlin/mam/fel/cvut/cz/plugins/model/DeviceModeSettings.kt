@@ -49,7 +49,12 @@ class HsvColorsTransitionSettings private constructor(
 }
 
 @Serializable
-class HsvColorsPulsingSettings private constructor(var colorPulseTime: Long = 3000, var hsvStep: Double = 20.0) :
+class HsvColorsPulsingSettings private constructor(
+    var colorPulseTime: Long = 3000,
+    var hsvStep: Double = 20.0,
+    var saturation: Double = 1.0,
+    var value: Double = 1.0,
+) :
     Savable {
     override fun save() = saveToFile(saveFileName)
 
