@@ -14,6 +14,7 @@ import mam.fel.cvut.cz.model.SelectedColorsTransitionSettings
 import mam.fel.cvut.cz.model.SingleColorSettings
 
 
+@Serializable
 data class ProgramSettingsDto(val activeMode: DeviceMode, val numberOfLeds: Int) : Validate {
 
     override fun validate(): ValidationResult {

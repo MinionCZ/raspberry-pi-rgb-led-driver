@@ -4,22 +4,23 @@ import io.ktor.utils.io.core.use
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 private const val SAVING_DIRECTORY = "./system_saves"
 
 
-
-fun interface Savable {
+@Serializable
+sealed interface Savable {
     fun save()
 }
 
-interface Readable {
+@Serializable
+sealed interface Readable {
     val saveFileName: String
     fun loadFromFile(): Savable
 }
-
 
 
 internal inline fun <reified T : Savable> loadFromFileOrSaveDefault(fileName: String, default: T): T {
@@ -29,12 +30,12 @@ internal inline fun <reified T : Savable> loadFromFileOrSaveDefault(fileName: St
         default.save()
         return default
     }
-    FileInputStream(file).use {
-        return Json.decodeFromString(it.readBytes().contentToString())
+    FileInputStream(file).use { fis ->
+        return Json.decodeFromString(fis.readBytes().map { it.toInt().toChar() }.joinToString(separator = ""))
     }
 }
 
-internal fun Savable.saveToFile(saveFileName: String) {
+internal inline fun <reified T: Savable> T.saveToFile(saveFileName: String) {
     val serializedObject = Json.encodeToString(this)
     createSavingDirectoryIfItDoesNotExists()
     FileOutputStream("$SAVING_DIRECTORY/$saveFileName").use {
