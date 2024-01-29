@@ -12,6 +12,7 @@ import io.ktor.server.plugins.requestvalidation.RequestValidation
 import io.ktor.server.plugins.statuspages.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
+import mam.fel.cvut.cz.dto.ColorDto
 import mam.fel.cvut.cz.exceptions.BaseServerException
 import mam.fel.cvut.cz.model.Color
 
@@ -23,7 +24,7 @@ fun Application.configureSerialization() {
 
 fun Application.configureValidation() {
     install(RequestValidation) {
-        validate<Color> { it.validate() }
+        validate<ColorDto> { it.validate() }
     }
 }
 
