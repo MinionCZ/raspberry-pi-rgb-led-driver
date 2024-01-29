@@ -5,7 +5,7 @@ import mam.fel.cvut.cz.model.DeviceMode
 import mam.fel.cvut.cz.model.ProgramSettings
 
 
-data class ProgramSettingsDto(val activeMode: DeviceMode, val numberOfLeds: Int) : Validateble {
+data class ProgramSettingsDto(val activeMode: DeviceMode, val numberOfLeds: Int) : Validate {
 
     override fun validate(): ValidationResult {
         numberOfLeds.validateAcceptableRange("numberOfLeds", NUMBER_OF_LEDS_RANGE)

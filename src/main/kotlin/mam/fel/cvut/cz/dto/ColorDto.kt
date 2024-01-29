@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 import mam.fel.cvut.cz.model.Color
 
 @Serializable
-data class ColorDto(private val red: Int, private val green: Int, private val blue: Int) : Validateble {
+data class ColorDto(private val red: Int, private val green: Int, private val blue: Int) : Validate {
     override fun validate(): ValidationResult {
         red.validateAcceptableRange("red", COLOR_RANGE)
         green.validateAcceptableRange("green", COLOR_RANGE)
