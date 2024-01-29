@@ -16,7 +16,7 @@ internal class HsvColorPulsingDriver : LedStripDriver() {
     override fun generatePayload() = handleRising() ?: handleFalling()
 
 
-    private fun Int.calculateStepPeriod(): Long = this.div(NUMBER_OF_STEPS).toLong()
+    private fun Long.calculateStepPeriod(): Long = this.div(NUMBER_OF_STEPS)
 
     private fun handleRising(): DriverPayload? {
         if (!rising) {
