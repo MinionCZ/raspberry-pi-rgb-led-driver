@@ -12,7 +12,6 @@ import mam.fel.cvut.cz.drivers.implementations.SelectedColorsTransitionDriver
 import mam.fel.cvut.cz.drivers.implementations.SingleColorDriver
 import mam.fel.cvut.cz.plugins.model.DeviceMode
 import mam.fel.cvut.cz.plugins.model.ProgramSettings
-import mam.fel.cvut.cz.plugins.model.SelectedColorsTransitionSettings
 
 internal abstract class LedStripDriver {
 

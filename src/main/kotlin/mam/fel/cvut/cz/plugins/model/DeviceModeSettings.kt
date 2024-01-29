@@ -68,7 +68,7 @@ class HsvColorsPulsingSettings private constructor(
 @Serializable
 class SelectedColorsTransitionSettings private constructor(
     var colorTransitionTime: Long = 3000,
-    var colors: List<Color> = emptyList()
+    var colors: List<Color> = listOf(Color(0, 0, 0), Color(0, 0, 0))
 ) : Savable {
     override fun save() = saveToFile(saveFileName)
 
