@@ -3,8 +3,8 @@ package mam.fel.cvut.cz.drivers.implementations
 import cz.fel.mam.ws2812.led.driver.data.HsvColor
 import mam.fel.cvut.cz.drivers.DriverPayload
 import mam.fel.cvut.cz.drivers.LedStripDriver
-import mam.fel.cvut.cz.plugins.model.HsvColorsPulsingSettings
-import mam.fel.cvut.cz.plugins.model.SelectedColorsPulsingSettings
+import mam.fel.cvut.cz.model.HsvColorsPulsingSettings
+import mam.fel.cvut.cz.model.SelectedColorsPulsingSettings
 
 internal abstract class PulsingDriver : LedStripDriver() {
 
@@ -56,7 +56,7 @@ internal class HsvPulsingDriver : PulsingDriver() {
     override var currentColor: HsvColor = HsvColor(h = 0.0, s = settings.saturation, v = settings.value)
     override fun updateCurrentColor() {
         currentColor = currentColor.createColorWithUpdatedValuesBy(
-            h = settings.hsvStep,
+            h = settings.hueStep,
             s = 0.0,
             v = 0.0,
             allowHueModulation = true

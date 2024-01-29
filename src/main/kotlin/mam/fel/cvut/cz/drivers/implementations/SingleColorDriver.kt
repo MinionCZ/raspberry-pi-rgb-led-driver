@@ -2,7 +2,7 @@ package mam.fel.cvut.cz.drivers.implementations
 
 import mam.fel.cvut.cz.drivers.DriverPayload
 import mam.fel.cvut.cz.drivers.LedStripDriver
-import mam.fel.cvut.cz.plugins.model.SingleColorSettings
+import mam.fel.cvut.cz.model.SingleColorSettings
 
 internal class SingleColorDriver : LedStripDriver() {
 

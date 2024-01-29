@@ -10,8 +10,8 @@ import mam.fel.cvut.cz.drivers.implementations.RainbowDriver
 import mam.fel.cvut.cz.drivers.implementations.SelectedColorsPulsingDriver
 import mam.fel.cvut.cz.drivers.implementations.SelectedColorsTransitionDriver
 import mam.fel.cvut.cz.drivers.implementations.SingleColorDriver
-import mam.fel.cvut.cz.plugins.model.DeviceMode
-import mam.fel.cvut.cz.plugins.model.ProgramSettings
+import mam.fel.cvut.cz.model.DeviceMode
+import mam.fel.cvut.cz.model.ProgramSettings
 
 internal abstract class LedStripDriver {
 

@@ -4,7 +4,7 @@ import cz.fel.mam.ws2812.led.driver.data.Color
 import cz.fel.mam.ws2812.led.driver.data.HsvColor
 import mam.fel.cvut.cz.drivers.DriverPayload
 import mam.fel.cvut.cz.drivers.LedStripDriver
-import mam.fel.cvut.cz.plugins.model.RainbowSettings
+import mam.fel.cvut.cz.model.RainbowSettings
 
 internal class RainbowDriver : LedStripDriver() {
 

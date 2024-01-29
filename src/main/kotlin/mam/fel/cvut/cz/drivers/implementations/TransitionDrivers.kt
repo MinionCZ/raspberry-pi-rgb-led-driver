@@ -3,8 +3,8 @@ package mam.fel.cvut.cz.drivers.implementations
 import cz.fel.mam.ws2812.led.driver.data.HsvColor
 import mam.fel.cvut.cz.drivers.DriverPayload
 import mam.fel.cvut.cz.drivers.LedStripDriver
-import mam.fel.cvut.cz.plugins.model.HsvColorsTransitionSettings
-import mam.fel.cvut.cz.plugins.model.SelectedColorsTransitionSettings
+import mam.fel.cvut.cz.model.HsvColorsTransitionSettings
+import mam.fel.cvut.cz.model.SelectedColorsTransitionSettings
 
 internal abstract class TransitionDriver : LedStripDriver() {
 
@@ -47,11 +47,11 @@ internal class HsvColorsTransitionDriver : TransitionDriver() {
     private val settings: HsvColorsTransitionSettings = HsvColorsTransitionSettings.loadFromFile()
     override val refreshPeriod: Long = settings.colorTransitionTime.div(NUMBER_OF_TRANSITION_STEPS)
     override var actualColor: HsvColor = HsvColor(h = 0.0, s = settings.saturation, v = settings.value)
-    override var nextColor: HsvColor = actualColor.createColorWithUpdatedValuesBy(settings.hsvStep, .0, .0)
+    override var nextColor: HsvColor = actualColor.createColorWithUpdatedValuesBy(settings.hueStep, .0, .0)
 
     override fun updateColors() {
         actualColor = nextColor
-        nextColor = nextColor.createColorWithUpdatedValuesBy(h = settings.hsvStep, s = .0, v = .0)
+        nextColor = nextColor.createColorWithUpdatedValuesBy(h = settings.hueStep, s = .0, v = .0)
     }
 }
 
