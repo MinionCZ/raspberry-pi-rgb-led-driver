@@ -6,6 +6,7 @@ import io.ktor.server.netty.*
 import mam.fel.cvut.cz.drivers.LedStripDriverManager
 import mam.fel.cvut.cz.plugins.*
 import mam.fel.cvut.cz.plugins.configureSerialization
+import mam.fel.cvut.cz.plugins.routing.programSettingsRouting
 
 fun main(args: Array<String>) {
     embeddedServer(
@@ -14,9 +15,9 @@ fun main(args: Array<String>) {
 }
 
 fun Application.module() {
-    configureRouting()
+    programSettingsRouting()
     configureSerialization()
     configureValidation()
     configureStatusPages()
-    LedStripDriverManager.init(environment)
+//    LedStripDriverManager.init(environment)
 }
