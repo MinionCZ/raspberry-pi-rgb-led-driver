@@ -4,6 +4,7 @@ import cz.fel.mam.ws2812.led.driver.data.HsvColor
 import mam.fel.cvut.cz.drivers.DriverPayload
 import mam.fel.cvut.cz.drivers.LedStripDriver
 import mam.fel.cvut.cz.plugins.model.HsvColorsPulsingSettings
+import mam.fel.cvut.cz.plugins.model.SelectedColorsPulsingSettings
 
 internal abstract class PulsingDriver : LedStripDriver() {
 
@@ -61,5 +62,15 @@ internal class HsvPulsingDriver : PulsingDriver() {
             allowHueModulation = true
         )
     }
+}
 
+internal class SelectedColorsPulsingDriver : PulsingDriver() {
+    private val settings: SelectedColorsPulsingSettings = SelectedColorsPulsingSettings.loadFromFile()
+    private var actualColorIndex: Int = 0
+    override var currentColor: HsvColor = settings.colors.first().toRgbColor().toHsvColor()
+    override val refreshPeriod: Long = settings.colorPulseTime.div(NUMBER_OF_STEPS)
+    override fun updateCurrentColor() {
+        actualColorIndex = (actualColorIndex + 1).mod(settings.colors.size)
+        currentColor = settings.colors[actualColorIndex].toRgbColor().toHsvColor()
+    }
 }

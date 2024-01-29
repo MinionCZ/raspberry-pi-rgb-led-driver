@@ -7,6 +7,7 @@ import mam.fel.cvut.cz.drivers.implementations.HsvColorTransitionDriver
 import mam.fel.cvut.cz.drivers.implementations.HsvPulsingDriver
 import mam.fel.cvut.cz.drivers.implementations.OffModeDriver
 import mam.fel.cvut.cz.drivers.implementations.RainbowDriver
+import mam.fel.cvut.cz.drivers.implementations.SelectedColorsPulsingDriver
 import mam.fel.cvut.cz.drivers.implementations.SingleColorDriver
 import mam.fel.cvut.cz.plugins.model.DeviceMode
 import mam.fel.cvut.cz.plugins.model.ProgramSettings
@@ -49,7 +50,7 @@ internal fun buildDriverForMode(deviceMode: DeviceMode): LedStripDriver {
         DeviceMode.SINGLE_COLOR -> SingleColorDriver()
         DeviceMode.RAINBOW -> RainbowDriver()
         DeviceMode.PULSING_HSV_COLORS -> HsvPulsingDriver()
-        DeviceMode.PULSING_SELECTED_COLORS -> TODO()
+        DeviceMode.PULSING_SELECTED_COLORS -> SelectedColorsPulsingDriver()
         DeviceMode.HSV_COLOR_TRANSITION -> HsvColorTransitionDriver()
         DeviceMode.SELECTED_COLORS_TRANSITION -> TODO()
         DeviceMode.OFF -> OffModeDriver()
