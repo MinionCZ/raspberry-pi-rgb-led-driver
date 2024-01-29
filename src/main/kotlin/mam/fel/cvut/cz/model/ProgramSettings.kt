@@ -1,6 +1,7 @@
 package mam.fel.cvut.cz.model
 
 import kotlinx.serialization.Serializable
+import mam.fel.cvut.cz.dto.ProgramSettingsDto
 
 
 @Serializable
@@ -23,5 +24,8 @@ class ProgramSettings private constructor(var activeMode: DeviceMode, var number
         override val saveFileName: String = "program_settings.json"
         override fun loadFromFile(): ProgramSettings =
             loadFromFileOrSaveDefault(saveFileName, ProgramSettings(activeMode = DeviceMode.OFF, numberOfLeds = 0))
+
+        fun fromDto(programSettingsDto: ProgramSettingsDto) =
+            ProgramSettings(programSettingsDto.activeMode, programSettingsDto.numberOfLeds)
     }
 }
