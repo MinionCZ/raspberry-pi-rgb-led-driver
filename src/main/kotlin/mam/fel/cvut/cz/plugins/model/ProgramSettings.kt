@@ -7,9 +7,9 @@ import kotlinx.serialization.Serializable
 enum class DeviceMode {
     SINGLE_COLOR,
     RAINBOW,
-    PULSING_RANDOM_COLORS,
+    PULSING_HSV_COLORS,
     PULSING_SELECTED_COLORS,
-    RANDOM_COLOR_TRANSITION,
+    HSV_COLOR_TRANSITION,
     SELECTED_COLORS_TRANSITION,
     OFF,
 }
