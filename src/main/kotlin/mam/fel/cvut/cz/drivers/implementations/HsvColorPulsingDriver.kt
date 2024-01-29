@@ -11,12 +11,9 @@ internal class HsvColorPulsingDriver : LedStripDriver() {
     private var step: Int = 0
     private var rising: Boolean = true
     private var currentColor: HsvColor = HsvColor(0.0, 1.0, 0.0)
-    override val refreshPeriod: Long = settings.colorPulseTime.calculateStepPeriod()
+    override val refreshPeriod: Long = settings.colorPulseTime.div(NUMBER_OF_STEPS)
 
     override fun generatePayload() = handleRising() ?: handleFalling()
-
-
-    private fun Long.calculateStepPeriod(): Long = this.div(NUMBER_OF_STEPS)
 
     private fun handleRising(): DriverPayload? {
         if (!rising) {
