@@ -31,7 +31,12 @@ class RainbowSettings private constructor(
 }
 
 @Serializable
-class HsvColorsTransitionSettings private constructor(var colorTransitionTime: Int = 3000, var hsvStep: Double = 20.0) :
+class HsvColorsTransitionSettings private constructor(
+    var colorTransitionTime: Long = 3000,
+    var hsvStep: Double = 20.0,
+    var saturation: Double = 1.0,
+    var value: Double = 1.0
+) :
     Savable {
     override fun save() = saveToFile(saveFileName)
 
@@ -44,7 +49,7 @@ class HsvColorsTransitionSettings private constructor(var colorTransitionTime: I
 }
 
 @Serializable
-class HsvColorsPulsingSettings private constructor(var colorPulseTime: Int = 3000, var hsvStep: Double = 20.0) :
+class HsvColorsPulsingSettings private constructor(var colorPulseTime: Long = 3000, var hsvStep: Double = 20.0) :
     Savable {
     override fun save() = saveToFile(saveFileName)
 
@@ -57,7 +62,7 @@ class HsvColorsPulsingSettings private constructor(var colorPulseTime: Int = 300
 
 @Serializable
 class SelectedColorsTransitionSettings private constructor(
-    var colorTransitionTime: Int = 3000,
+    var colorTransitionTime: Long = 3000,
     var colors: List<Color> = emptyList()
 ) : Savable {
     override fun save() = saveToFile(saveFileName)
@@ -72,7 +77,7 @@ class SelectedColorsTransitionSettings private constructor(
 
 @Serializable
 class SelectedColorsPulsingSettings private constructor(
-    var colorPulseTime: Int = 3000,
+    var colorPulseTime: Long = 3000,
     var colors: List<Color> = emptyList()
 ) : Savable {
     override fun save() = saveToFile(saveFileName)

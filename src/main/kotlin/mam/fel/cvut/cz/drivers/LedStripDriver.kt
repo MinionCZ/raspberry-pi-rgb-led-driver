@@ -4,6 +4,7 @@ import cz.fel.mam.ws2812.led.driver.data.Color
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import mam.fel.cvut.cz.drivers.implementations.HsvColorPulsingDriver
+import mam.fel.cvut.cz.drivers.implementations.HsvColorTransitionDriver
 import mam.fel.cvut.cz.drivers.implementations.OffModeDriver
 import mam.fel.cvut.cz.drivers.implementations.RainbowDriver
 import mam.fel.cvut.cz.drivers.implementations.SingleColorDriver
@@ -49,7 +50,7 @@ internal fun buildDriverForMode(deviceMode: DeviceMode): LedStripDriver {
         DeviceMode.RAINBOW -> RainbowDriver()
         DeviceMode.PULSING_HSV_COLORS -> HsvColorPulsingDriver()
         DeviceMode.PULSING_SELECTED_COLORS -> TODO()
-        DeviceMode.HSV_COLOR_TRANSITION -> TODO()
+        DeviceMode.HSV_COLOR_TRANSITION -> HsvColorTransitionDriver()
         DeviceMode.SELECTED_COLORS_TRANSITION -> TODO()
         DeviceMode.OFF -> OffModeDriver()
     }
