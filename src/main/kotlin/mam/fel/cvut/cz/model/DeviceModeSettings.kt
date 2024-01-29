@@ -1,6 +1,7 @@
 package mam.fel.cvut.cz.model
 
 import kotlinx.serialization.Serializable
+import mam.fel.cvut.cz.dto.RainbowSettingsDto
 
 
 @Serializable
@@ -26,6 +27,12 @@ class RainbowSettings private constructor(
         override val saveFileName: String = "rainbow_status.json"
         override fun loadFromFile(): RainbowSettings =
             loadFromFileOrSaveDefault(fileName = saveFileName, RainbowSettings())
+
+        fun fromDto(rainbowSettingsDto: RainbowSettingsDto) = RainbowSettings(
+            stepDelay = rainbowSettingsDto.stepDelay,
+            saturation = rainbowSettingsDto.saturation,
+            value = rainbowSettingsDto.value
+        )
     }
 }
 
