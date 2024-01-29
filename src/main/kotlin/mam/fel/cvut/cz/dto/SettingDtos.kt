@@ -5,9 +5,12 @@ import cz.fel.mam.ws2812.led.driver.data.HsvColor
 import io.ktor.server.plugins.requestvalidation.ValidationResult
 import kotlinx.serialization.Serializable
 import mam.fel.cvut.cz.model.DeviceMode
+import mam.fel.cvut.cz.model.HsvColorsPulsingSettings
 import mam.fel.cvut.cz.model.HsvColorsTransitionSettings
 import mam.fel.cvut.cz.model.ProgramSettings
 import mam.fel.cvut.cz.model.RainbowSettings
+import mam.fel.cvut.cz.model.SelectedColorsPulsingSettings
+import mam.fel.cvut.cz.model.SelectedColorsTransitionSettings
 import mam.fel.cvut.cz.model.SingleColorSettings
 
 
@@ -86,10 +89,77 @@ class HsvColorsTransitionSettingsDto(
 
 }
 
+@Serializable
+class HsvColorsPulsingSettingsDto(
+    val colorPulseTime: Long,
+    val hueStep: Double,
+    val saturation: Double,
+    val value: Double,
+) :
+    Validate {
+    override fun validate(): ValidationResult {
+        colorPulseTime.mustBePositive("colorTransitionTime")
+        hueStep.validateAcceptableRange("hueStep", HsvColor.HUE_RANGE)
+        saturation.validateAcceptableRange("saturation", HsvColor.SATURATION_AND_VALUE_RANGE)
+        value.validateAcceptableRange("value", HsvColor.SATURATION_AND_VALUE_RANGE)
+        return ValidationResult.Valid
+    }
 
+    companion object {
+        fun fromModel(hsvColorsPulsingSettings: HsvColorsPulsingSettings) = HsvColorsPulsingSettingsDto(
+            colorPulseTime = hsvColorsPulsingSettings.colorPulseTime,
+            value = hsvColorsPulsingSettings.value,
+            hueStep = hsvColorsPulsingSettings.hueStep,
+            saturation = hsvColorsPulsingSettings.saturation,
+        )
+    }
+}
 
+@Serializable
+class SelectedColorsTransitionSettingsDto(
+    val colorTransitionTime: Long,
+    val colors: List<ColorDto>,
+) : Validate {
+    override fun validate(): ValidationResult {
+        colorTransitionTime.mustBePositive("colorTransitionTime")
+        colors.validateMinimalSize("colors", MINIMUM_NUMBER_OF_COLORS)
+        colors.forEach {
+            it.validate()
+        }
+        return ValidationResult.Valid
+    }
 
+    companion object {
+        private const val MINIMUM_NUMBER_OF_COLORS = 2
+        fun fromModel(selectedColorsTransitionSettings: SelectedColorsTransitionSettings) =
+            SelectedColorsTransitionSettingsDto(
+                colorTransitionTime = selectedColorsTransitionSettings.colorTransitionTime,
+                colors = selectedColorsTransitionSettings.colors.map { it.toDto() })
 
+    }
 
+}
+
+@Serializable
+class SelectedColorsPulsingSettingsDto(
+    val colorPulseTime: Long,
+    val colors: List<ColorDto>,
+) : Validate {
+
+    override fun validate(): ValidationResult {
+        colorPulseTime.mustBePositive("colorPulseTime")
+        colors.validateMinimalSize("colors", MINIMUM_NUMBER_OF_COLORS)
+        colors.forEach { it.validate() }
+        return ValidationResult.Valid
+    }
+
+    companion object {
+        private const val MINIMUM_NUMBER_OF_COLORS = 1
+        fun fromModel(selectedColorsPulsingSettings: SelectedColorsPulsingSettings) = SelectedColorsPulsingSettingsDto(
+            colorPulseTime = selectedColorsPulsingSettings.colorPulseTime,
+            colors = selectedColorsPulsingSettings.colors.map { it.toDto() }
+        )
+    }
+}
 
 

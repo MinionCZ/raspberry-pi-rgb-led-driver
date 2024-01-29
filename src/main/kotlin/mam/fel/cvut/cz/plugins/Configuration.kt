@@ -13,8 +13,18 @@ import io.ktor.server.plugins.statuspages.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import mam.fel.cvut.cz.dto.ColorDto
+import mam.fel.cvut.cz.dto.HsvColorsPulsingSettingsDto
+import mam.fel.cvut.cz.dto.HsvColorsTransitionSettingsDto
+import mam.fel.cvut.cz.dto.ProgramSettingsDto
+import mam.fel.cvut.cz.dto.RainbowSettingsDto
+import mam.fel.cvut.cz.dto.SelectedColorsPulsingSettingsDto
+import mam.fel.cvut.cz.dto.SelectedColorsTransitionSettingsDto
+import mam.fel.cvut.cz.dto.SingleColorSettingsDto
 import mam.fel.cvut.cz.exceptions.BaseServerException
 import mam.fel.cvut.cz.model.Color
+import mam.fel.cvut.cz.model.HsvColorsTransitionSettings
+import mam.fel.cvut.cz.model.ProgramSettings
+import mam.fel.cvut.cz.model.RainbowSettings
 
 fun Application.configureSerialization() {
     install(ContentNegotiation) {
@@ -25,6 +35,13 @@ fun Application.configureSerialization() {
 fun Application.configureValidation() {
     install(RequestValidation) {
         validate<ColorDto> { it.validate() }
+        validate<ProgramSettingsDto> { it.validate() }
+        validate<SingleColorSettingsDto> { it.validate() }
+        validate<RainbowSettingsDto> { it.validate() }
+        validate<HsvColorsTransitionSettingsDto> { it.validate() }
+        validate<SelectedColorsTransitionSettingsDto> { it.validate() }
+        validate<HsvColorsPulsingSettingsDto> { it.validate() }
+        validate<SelectedColorsPulsingSettingsDto> { it.validate() }
     }
 }
 

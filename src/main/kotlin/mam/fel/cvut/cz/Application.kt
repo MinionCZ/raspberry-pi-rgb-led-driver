@@ -17,5 +17,6 @@ fun Application.module() {
     configureRouting()
     configureSerialization()
     configureValidation()
+    configureStatusPages()
     LedStripDriverManager.init(environment)
 }

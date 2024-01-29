@@ -21,6 +21,7 @@ fun interface Validate {
             )
         }
     }
+
     fun Double.validateAcceptableRange(paramName: String, range: OpenEndRange<Double>) {
         if (this !in range) {
             throw BadRequestException(
@@ -32,6 +33,13 @@ fun interface Validate {
     fun Long.mustBePositive(paramName: String) {
         if (this <= 0) {
             throw BadRequestException("Parameter with name $paramName must be positive, but was $this")
+        }
+    }
+
+
+    fun <T> Collection<T>.validateMinimalSize(paramName: String, minLength: Int) {
+        if (this.size < minLength) {
+            throw BadRequestException("Collection with name $paramName must have at least $minLength elements, but had ${this.size}")
         }
     }
 

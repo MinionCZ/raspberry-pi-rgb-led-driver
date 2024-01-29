@@ -56,7 +56,7 @@ internal class HsvPulsingDriver : PulsingDriver() {
     override var currentColor: HsvColor = HsvColor(h = 0.0, s = settings.saturation, v = settings.value)
     override fun updateCurrentColor() {
         currentColor = currentColor.createColorWithUpdatedValuesBy(
-            h = settings.hsvStep,
+            h = settings.hueStep,
             s = 0.0,
             v = 0.0,
             allowHueModulation = true
