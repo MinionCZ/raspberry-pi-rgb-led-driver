@@ -21,6 +21,13 @@ fun interface Validate {
             )
         }
     }
+    fun Double.validateAcceptableRange(paramName: String, range: OpenEndRange<Double>) {
+        if (this !in range) {
+            throw BadRequestException(
+                "Parameter with name $paramName must be inside range $range but was $this"
+            )
+        }
+    }
 
     fun Long.mustBePositive(paramName: String) {
         if (this <= 0) {

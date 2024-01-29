@@ -1,6 +1,7 @@
 package mam.fel.cvut.cz.model
 
 import kotlinx.serialization.Serializable
+import mam.fel.cvut.cz.dto.HsvColorsTransitionSettingsDto
 import mam.fel.cvut.cz.dto.RainbowSettingsDto
 import mam.fel.cvut.cz.dto.SingleColorSettingsDto
 
@@ -44,7 +45,7 @@ class RainbowSettings private constructor(
 @Serializable
 class HsvColorsTransitionSettings private constructor(
     var colorTransitionTime: Long = 3000,
-    var hsvStep: Double = 20.0,
+    var hueStep: Double = 20.0,
     var saturation: Double = 1.0,
     var value: Double = 1.0
 ) :
@@ -55,6 +56,13 @@ class HsvColorsTransitionSettings private constructor(
         override val saveFileName: String = "random_colors_transition_status.json"
         override fun loadFromFile(): HsvColorsTransitionSettings =
             loadFromFileOrSaveDefault(saveFileName, HsvColorsTransitionSettings())
+
+        fun fromDto(hsvColorsTransitionSettingsDto: HsvColorsTransitionSettingsDto) = HsvColorsTransitionSettings(
+            colorTransitionTime = hsvColorsTransitionSettingsDto.colorTransitionTime,
+            hueStep = hsvColorsTransitionSettingsDto.hueStep,
+            value = hsvColorsTransitionSettingsDto.value,
+            saturation = hsvColorsTransitionSettingsDto.saturation,
+        )
     }
 
 }
