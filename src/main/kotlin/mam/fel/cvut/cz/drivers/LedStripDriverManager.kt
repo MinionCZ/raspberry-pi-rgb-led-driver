@@ -4,7 +4,7 @@ import cz.fel.mam.ws2812.led.driver.Ws2812DriversManager
 import cz.fel.mam.ws2812.led.driver.Ws2812Driver
 import io.ktor.server.application.ApplicationEnvironment
 import java.util.concurrent.Executors
-import mam.fel.cvut.cz.plugins.model.ProgramSettings
+import mam.fel.cvut.cz.model.ProgramSettings
 
 
 class LedStripDriverManager private constructor(

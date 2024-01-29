@@ -3,8 +3,8 @@ package mam.fel.cvut.cz.drivers.implementations
 import cz.fel.mam.ws2812.led.driver.data.HsvColor
 import mam.fel.cvut.cz.drivers.DriverPayload
 import mam.fel.cvut.cz.drivers.LedStripDriver
-import mam.fel.cvut.cz.plugins.model.HsvColorsPulsingSettings
-import mam.fel.cvut.cz.plugins.model.SelectedColorsPulsingSettings
+import mam.fel.cvut.cz.model.HsvColorsPulsingSettings
+import mam.fel.cvut.cz.model.SelectedColorsPulsingSettings
 
 internal abstract class PulsingDriver : LedStripDriver() {
 

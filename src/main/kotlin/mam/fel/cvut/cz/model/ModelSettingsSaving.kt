@@ -1,4 +1,4 @@
-package mam.fel.cvut.cz.plugins.model
+package mam.fel.cvut.cz.model
 
 import io.ktor.utils.io.core.use
 import java.io.File

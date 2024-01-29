@@ -3,8 +3,8 @@ package mam.fel.cvut.cz.drivers.implementations
 import cz.fel.mam.ws2812.led.driver.data.HsvColor
 import mam.fel.cvut.cz.drivers.DriverPayload
 import mam.fel.cvut.cz.drivers.LedStripDriver
-import mam.fel.cvut.cz.plugins.model.HsvColorsTransitionSettings
-import mam.fel.cvut.cz.plugins.model.SelectedColorsTransitionSettings
+import mam.fel.cvut.cz.model.HsvColorsTransitionSettings
+import mam.fel.cvut.cz.model.SelectedColorsTransitionSettings
 
 internal abstract class TransitionDriver : LedStripDriver() {
 

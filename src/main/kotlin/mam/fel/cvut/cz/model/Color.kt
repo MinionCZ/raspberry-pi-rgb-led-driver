@@ -1,4 +1,4 @@
-package mam.fel.cvut.cz.plugins.model
+package mam.fel.cvut.cz.model
 
 import cz.fel.mam.ws2812.led.driver.data.RgbColor
 import kotlinx.serialization.Serializable

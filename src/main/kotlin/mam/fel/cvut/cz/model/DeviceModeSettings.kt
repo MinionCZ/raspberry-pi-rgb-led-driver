@@ -1,4 +1,4 @@
-package mam.fel.cvut.cz.plugins.model
+package mam.fel.cvut.cz.model
 
 import kotlinx.serialization.Serializable
 
