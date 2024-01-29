@@ -38,10 +38,14 @@ dependencies {
     implementation("io.ktor:ktor-server-core-jvm")
     implementation("io.ktor:ktor-server-netty-jvm")
     implementation("io.ktor:ktor-server-content-negotiation")
+    implementation("io.ktor:ktor-server-request-validation")
     implementation("io.ktor:ktor-serialization-kotlinx-json")
+    implementation("io.ktor:ktor-server-status-pages")
     implementation("ch.qos.logback:logback-classic:$logbackVersion")
     implementation("org.postgresql:postgresql:$postgresDriverVersion")
     implementation("cz.fel.mam.ws2812.led.driver:ledDriver:$ledDriverVersion")
+    implementation("io.ktor:ktor-server-host-common-jvm:2.3.7")
+    implementation("io.ktor:ktor-server-status-pages-jvm:2.3.7")
 
 
     testImplementation("io.ktor:ktor-server-tests-jvm:$ktorVersion")
