@@ -2,6 +2,7 @@ package mam.fel.cvut.cz.model
 
 import kotlinx.serialization.Serializable
 import mam.fel.cvut.cz.dto.RainbowSettingsDto
+import mam.fel.cvut.cz.dto.SingleColorSettingsDto
 
 
 @Serializable
@@ -12,6 +13,10 @@ class SingleColorSettings private constructor(var color: Color = Color(0, 0, 0))
         override val saveFileName: String = "single_color_status.json"
         override fun loadFromFile(): SingleColorSettings =
             loadFromFileOrSaveDefault(saveFileName, SingleColorSettings())
+
+        fun fromDto(singleColorSettingsDto: SingleColorSettingsDto): SingleColorSettings =
+            SingleColorSettings(singleColorSettingsDto.color.toModel())
+
     }
 }
 
