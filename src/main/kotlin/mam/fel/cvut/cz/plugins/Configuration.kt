@@ -20,6 +20,7 @@ import mam.fel.cvut.cz.dto.SelectedColorsTransitionSettingsDto
 import mam.fel.cvut.cz.dto.SingleColorSettingsDto
 import mam.fel.cvut.cz.exceptions.BaseServerException
 import mam.fel.cvut.cz.exceptions.toDto
+import mam.fel.cvut.cz.plugins.routing.hsvPulsingColorSettingsRouter
 import mam.fel.cvut.cz.plugins.routing.hsvTransitionSettingsRouting
 import mam.fel.cvut.cz.plugins.routing.programSettingsRouting
 import mam.fel.cvut.cz.plugins.routing.rainbowSettingsRouting
@@ -64,5 +65,6 @@ fun Application.configureRouting() {
     programSettingsRouting()
     singleColorSettingsRouting()
     rainbowSettingsRouting()
+    hsvPulsingColorSettingsRouter()
     hsvTransitionSettingsRouting()
 }
