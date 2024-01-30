@@ -21,11 +21,13 @@ class LedStripDriverManager private constructor(
             ledStripDriver = buildDriverForMode(programSettings.activeMode)
         }
         executor.submit {
+//            println("Started led daemon")
             while (true) {
                 val ledStripPayload = synchronized(lock) {
                     ledStripDriver.createPayloadForDriver()
                 }
                 if (ledStripPayload.sendPayloadToStrip) {
+//                    println("Sending payload")
                     ws2812Driver.updateStripColors(ledStripPayload.payload)
                 }
                 Thread.sleep(1)
