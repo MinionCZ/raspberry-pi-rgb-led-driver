@@ -21,6 +21,7 @@ import mam.fel.cvut.cz.dto.SingleColorSettingsDto
 import mam.fel.cvut.cz.exceptions.BaseServerException
 import mam.fel.cvut.cz.exceptions.toDto
 import mam.fel.cvut.cz.plugins.routing.programSettingsRouting
+import mam.fel.cvut.cz.plugins.routing.rainbowSettingsRouting
 import mam.fel.cvut.cz.plugins.routing.singleColorSettingsRouting
 
 
@@ -61,4 +62,5 @@ fun Application.configureStatusPages() {
 fun Application.configureRouting() {
     programSettingsRouting()
     singleColorSettingsRouting()
+    rainbowSettingsRouting()
 }
