@@ -7,6 +7,7 @@ import mam.fel.cvut.cz.drivers.LedStripDriverManager
 import mam.fel.cvut.cz.plugins.*
 import mam.fel.cvut.cz.plugins.configureSerialization
 import mam.fel.cvut.cz.plugins.routing.programSettingsRouting
+import mam.fel.cvut.cz.plugins.routing.singleColorSettingsRouting
 
 fun main(args: Array<String>) {
     embeddedServer(
@@ -15,7 +16,7 @@ fun main(args: Array<String>) {
 }
 
 fun Application.module() {
-    programSettingsRouting()
+    configureRouting()
     configureSerialization()
     configureValidation()
     configureStatusPages()

@@ -4,6 +4,7 @@ import cz.fel.mam.ws2812.led.driver.Ws2812DriversManager
 import cz.fel.mam.ws2812.led.driver.Ws2812Driver
 import io.ktor.server.application.ApplicationEnvironment
 import java.util.concurrent.Executors
+import mam.fel.cvut.cz.model.DeviceMode
 import mam.fel.cvut.cz.model.ProgramSettings
 
 
@@ -41,11 +42,18 @@ class LedStripDriverManager private constructor(
                 }
             }
         }
-        programSettings.save()
         this.programSettings = programSettings
         updateWs2812Driver()
         synchronized(lock) {
             ledStripDriver = buildDriverForMode(this.programSettings.activeMode)
+        }
+    }
+
+    fun updateActualModeSettingsIfItIsSelected(updatedSettingsMode: DeviceMode) {
+        if (this.programSettings.activeMode == updatedSettingsMode) {
+            synchronized(lock) {
+                ledStripDriver = buildDriverForMode(deviceMode = this.programSettings.activeMode)
+            }
         }
     }
 
