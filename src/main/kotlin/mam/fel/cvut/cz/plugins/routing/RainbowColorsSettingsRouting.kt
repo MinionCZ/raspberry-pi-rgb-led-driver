@@ -19,7 +19,7 @@ fun Application.rainbowSettingsRouting() {
     routing {
         route("/rainbow-settings") {
             getRainbowSettings()
-            postSingleColorSettings()
+            postRainbowSettings()
         }
     }
 }
@@ -30,7 +30,7 @@ private fun Route.getRainbowSettings() = get {
 }
 
 
-private fun Route.postSingleColorSettings() = post {
+private fun Route.postRainbowSettings() = post {
     val newRainbowSettings = RainbowSettings.fromDto(call.receive<RainbowSettingsDto>())
     newRainbowSettings.save()
     LedStripDriverManager.instance.updateActualModeSettingsIfItIsSelected(DeviceMode.RAINBOW)
