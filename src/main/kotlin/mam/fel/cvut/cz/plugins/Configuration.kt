@@ -24,6 +24,7 @@ import mam.fel.cvut.cz.plugins.routing.hsvPulsingColorSettingsRouter
 import mam.fel.cvut.cz.plugins.routing.hsvTransitionSettingsRouting
 import mam.fel.cvut.cz.plugins.routing.programSettingsRouting
 import mam.fel.cvut.cz.plugins.routing.rainbowSettingsRouting
+import mam.fel.cvut.cz.plugins.routing.selectedColorsTransitionSetting
 import mam.fel.cvut.cz.plugins.routing.selectedPulsingColorsSettings
 import mam.fel.cvut.cz.plugins.routing.singleColorSettingsRouting
 
@@ -69,4 +70,5 @@ fun Application.configureRouting() {
     hsvPulsingColorSettingsRouter()
     hsvTransitionSettingsRouting()
     selectedPulsingColorsSettings()
+    selectedColorsTransitionSetting()
 }
