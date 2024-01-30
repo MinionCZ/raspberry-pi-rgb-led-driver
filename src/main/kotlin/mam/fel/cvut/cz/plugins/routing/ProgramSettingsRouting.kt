@@ -15,7 +15,6 @@ fun Application.programSettingsRouting() {
             postProgramSettings()
         }
     }
-
 }
 
 private fun Route.getProgramSettings() = get {
