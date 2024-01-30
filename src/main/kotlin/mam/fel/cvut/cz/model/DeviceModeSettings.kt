@@ -51,8 +51,7 @@ class HsvColorsTransitionSettings private constructor(
     var hueStep: Double = 20.0,
     var saturation: Double = 1.0,
     var value: Double = 1.0
-) :
-    Savable {
+) : Savable {
     override fun save() = saveToFile(saveFileName)
 
     companion object : Readable {

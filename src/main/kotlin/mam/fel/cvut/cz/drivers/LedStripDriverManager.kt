@@ -12,7 +12,7 @@ class LedStripDriverManager private constructor(
     private var programSettings: ProgramSettings,
     private val ws2812Driver: Ws2812Driver,
 ) {
-    private val executor = Executors.newSingleThreadExecutor()
+    private val executor = Thread(loop())
     private val lock = Any()
     private var ledStripDriver: LedStripDriver
 
@@ -20,19 +20,26 @@ class LedStripDriverManager private constructor(
         synchronized(lock) {
             ledStripDriver = buildDriverForMode(programSettings.activeMode)
         }
-        executor.submit {
-            while (true) {
-                val ledStripPayload = synchronized(lock) {
-                    ledStripDriver.createPayloadForDriver()
-                }
-                if (ledStripPayload.sendPayloadToStrip) {
-                    ws2812Driver.updateStripColors(ledStripPayload.payload)
-                }
-                Thread.sleep(1)
-            }
-        }
+        executor.priority = Thread.NORM_PRIORITY
+        executor.start()
     }
 
+    private fun loop() = Runnable {
+        while (true) {
+
+            val ledStripPayload = synchronized(lock) {
+                ledStripDriver.createPayloadForDriver()
+            }
+            if (ledStripPayload.sendPayloadToStrip) {
+                ws2812Driver.updateStripColors(ledStripPayload.payload)
+                while (Thread.interrupted()) {
+                    ws2812Driver.updateStripColors(ledStripPayload.payload)
+                }
+            }
+            Thread.yield()
+            Thread.sleep(1)
+        }
+    }
 
     fun updateSettings(programSettings: ProgramSettings) {
         fun updateWs2812Driver() {

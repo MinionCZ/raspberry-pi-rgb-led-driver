@@ -11,30 +11,40 @@ internal abstract class TransitionDriver : LedStripDriver() {
 
     protected abstract var actualColor: HsvColor
     protected abstract var nextColor: HsvColor
-    private var hsvStep: HsvColor = calculateHsvStep()
+    private lateinit var hsvStep: HsvColor.ColorDifference
     private var step: Long = 0
+
+    protected fun init() {
+        hsvStep = calculateHsvStep()
+    }
+
 
     protected abstract fun updateColors()
     override fun generatePayload(): DriverPayload {
         if (step == NUMBER_OF_TRANSITION_STEPS) {
             step = 0
-
             updateColors()
             hsvStep = calculateHsvStep()
         }
-        val colorForLedStrip = actualColor.createColorWithUpdatedValuesBy(
-            h = hsvStep.h.times(step),
-            s = hsvStep.s.times(step),
-            v = hsvStep.v.times(step)
+        val colorForLedStrip = actualColor.createColorWithChangedCappedValuesBy(
+            h = hsvStep.hueDifference.times(step),
+            s = hsvStep.saturationDifference.times(step),
+            v = hsvStep.valueDifference.times(step)
         )
+        step++
         return DriverPayload.fillWithColor(colorForLedStrip, programSettings.numberOfLeds)
     }
 
 
-    private fun calculateHsvStep(): HsvColor = actualColor.calculateDifferenceBetweenColors(nextColor).apply {
-        this.h.div(NUMBER_OF_TRANSITION_STEPS)
-        this.s.div(NUMBER_OF_TRANSITION_STEPS)
-        this.v.div(NUMBER_OF_TRANSITION_STEPS)
+    private fun calculateHsvStep(): HsvColor.ColorDifference {
+        val diff = actualColor.calculateDifferenceBetweenColors(nextColor)
+        return HsvColor.ColorDifference(
+            saturationDifference = diff.saturationDifference.div(NUMBER_OF_TRANSITION_STEPS),
+            valueDifference = diff.valueDifference.div(
+                NUMBER_OF_TRANSITION_STEPS
+            ),
+            hueDifference = diff.hueDifference.div(NUMBER_OF_TRANSITION_STEPS)
+        )
     }
 
 
@@ -47,11 +57,20 @@ internal class HsvColorsTransitionDriver : TransitionDriver() {
     private val settings: HsvColorsTransitionSettings = HsvColorsTransitionSettings.loadFromFile()
     override val refreshPeriod: Long = settings.colorTransitionTime.div(NUMBER_OF_TRANSITION_STEPS)
     override var actualColor: HsvColor = HsvColor(h = 0.0, s = settings.saturation, v = settings.value)
-    override var nextColor: HsvColor = actualColor.createColorWithUpdatedValuesBy(settings.hueStep, .0, .0)
+    override var nextColor: HsvColor = actualColor.createColorWithChangedCappedValuesBy(settings.hueStep, .0, .0)
+
+    init {
+        init()
+    }
 
     override fun updateColors() {
         actualColor = nextColor
-        nextColor = nextColor.createColorWithUpdatedValuesBy(h = settings.hueStep, s = .0, v = .0)
+        nextColor = nextColor.createColorWithChangedCappedValuesBy(
+            h = settings.hueStep,
+            s = .0,
+            v = .0,
+            allowHueModulation = true
+        )
     }
 }
 
@@ -61,6 +80,10 @@ internal class SelectedColorsTransitionDriver : TransitionDriver() {
     override var actualColor: HsvColor = settings.colors.first().toRgbColor().toHsvColor()
     override var nextColor: HsvColor = settings.colors[1].toRgbColor().toHsvColor()
     private var actualColorIndex: Int = 0
+
+    init {
+        init()
+    }
 
     override fun updateColors() {
         actualColorIndex = (actualColorIndex + 1).mod(settings.colors.size)
