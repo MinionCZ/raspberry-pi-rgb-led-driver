@@ -3,7 +3,7 @@ image: openjdk:8
 stages:
   - build
   - test
-  - deploy
+  - docker-build
 
 
 build:
@@ -19,8 +19,8 @@ test:
   script:
     - ./gradlew clean test
 
-deploy:
-  stage: deploy
+docker build:
+  stage: docker-build
 #  only:
 #    - master
   script:
