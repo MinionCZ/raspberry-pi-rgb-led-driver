@@ -27,6 +27,9 @@ docker build:
   #  only:
   #    - master
   script:
+    - apk update
+    - apk upgrade
+    - apk add git
     - LATEST_TAG=$(git tag --list | sort -V | tail -n1)
     - echo "$LATEST_TAG"
     - docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin <<<$CI_REGISTRY_PASSWORD
