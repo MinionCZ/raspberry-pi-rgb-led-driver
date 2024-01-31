@@ -1,5 +1,6 @@
 services:
   led-driver:
+    image: mam-led-driver:1.0.0
     environment:
       - PORT=80
       - HOST=0.0.0.0
