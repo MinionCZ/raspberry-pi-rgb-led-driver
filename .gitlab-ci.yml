@@ -27,5 +27,8 @@ docker build:
   #  only:
   #    - master
   script:
-    - docker build . -t "$CI_COMMIT_TAG"
-    - docker push "$CI_REGISTRY_IMAGE":"$CI_COMMIT_TAG"
+    - LATEST_TAG=$(git tag --list | sort -V | tail -n1)
+    - echo "$LATEST_TAG"
+    - docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin <<<$CI_REGISTRY_PASSWORD
+    - docker build - "$LATEST_TAG" .
+    - docker push "$CI_REGISTRY_IMAGE":"$LATEST_TAG"
