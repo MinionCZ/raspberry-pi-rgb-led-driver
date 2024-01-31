@@ -32,6 +32,6 @@ docker build:
     - apk add git
     - LATEST_TAG=$(git tag --list | sort -V | tail -n1)
     - echo "$LATEST_TAG"
-    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
-    - docker build -t "$LATEST_TAG" .
+    - docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" -p $CI_REGISTRY_PASSWORD
+    - docker build -t "$CI_REGISTRY_IMAGE":"$LATEST_TAG" .
     - docker push "$CI_REGISTRY_IMAGE":"$LATEST_TAG"
