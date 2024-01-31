@@ -20,9 +20,12 @@ test:
     - ./gradlew clean test
 
 docker build:
+  image: docker:25.0
+  services:
+    - docker:25.0-dind
   stage: docker-build
-#  only:
-#    - master
+  #  only:
+  #    - master
   script:
     - docker build . -t "$CI_COMMIT_TAG"
     - docker push "$CI_REGISTRY_IMAGE":"$CI_COMMIT_TAG"
