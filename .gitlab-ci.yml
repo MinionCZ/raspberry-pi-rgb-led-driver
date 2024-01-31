@@ -24,8 +24,8 @@ docker build:
   services:
     - docker:25.0-dind
   stage: docker-build
-  #  only:
-  #    - master
+  only:
+    - tags
   script:
     - apk update
     - apk upgrade
